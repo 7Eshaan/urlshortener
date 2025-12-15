@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Url Shortener</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="flex justify-center items-center min-h-screen bg-black">
+
+    <div class="text-white border-white rounded-lg border-[2px] p-10">
+        <h1 class="font-arial text-[50px] font-bold text-center p-10">Url Shortener</h1>
+        <form action="/shortUrls" method="POST">
+            <label for="oURL" class="sr-only">Original URL</label>
+            <input type="url" name="OriginalUrl" id="oURL" class="border rounded-lg ml-[12%] w-60 h-10
+            text-center"
+            placeholder="Enter URL">
+            <button class="p-2 bg-gray-200 text-black rounded-lg cursor-pointer" type="submit">Generate</button>
+        </form>
+        
+        <table class="text-center mt-14 ml-auto mr-auto table-auto">
+            <thead>
+                <tr class="">
+                    <th class="">Original URL</th>
+                    <th class="pl-5 pr-5">Shortened URL</th>
+                    <th class="">Clicks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% shortUrls.forEach(shorturl => { %>
+                    <tr>
+                        <td><a href="<%= shorturl.fullurl %>"><%= shorturl.fullurl %></a></td>
+                        <td><a href="<%= shorturl.shorturl %>"><%= shorturl.shorturl %></a></td>
+                        <td><%= shorturl.clicks %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
